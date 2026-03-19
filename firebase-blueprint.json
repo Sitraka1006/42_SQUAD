@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Guild member profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "gameUid": { "type": "string" },
+        "nickname": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "member"] },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "kd": { "type": "number" },
+            "winRate": { "type": "number" },
+            "headshotRate": { "type": "number" }
+          }
+        },
+        "avatarUrl": { "type": "string" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "nickname", "role"]
+    },
+    "Recruit": {
+      "title": "Recruit",
+      "description": "Recruitment application",
+      "type": "object",
+      "properties": {
+        "gameUid": { "type": "string" },
+        "nickname": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "appliedAt": { "type": "string", "format": "date-time" },
+        "message": { "type": "string" }
+      },
+      "required": ["gameUid", "nickname", "status", "appliedAt"]
+    },
+    "News": {
+      "title": "News",
+      "description": "Guild news and blog posts",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "authorId": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "authorId", "createdAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Media uploaded by members",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["image", "video"] },
+        "url": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "uploaderId": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "url", "uploaderId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Member profiles"
+    },
+    "/recruits/{recruitId}": {
+      "schema": "Recruit",
+      "description": "Recruitment applications"
+    },
+    "/news/{newsId}": {
+      "schema": "News",
+      "description": "Guild news"
+    },
+    "/gallery/{itemId}": {
+      "schema": "GalleryItem",
+      "description": "Community gallery"
+    }
+  }
+}
